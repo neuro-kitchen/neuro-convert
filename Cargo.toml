@@ -52,8 +52,31 @@ zip = { version = "9.4.2", default-features = false, features = ["deflate-flate2
 # Dev builds (`cargo run`, `cargo test`) stay debuggable but must not be slow: dependencies (GPUI,
 # wgpu, fonts, zarrs, compression) are fully optimized, our crates lightly (readers and the writer
 # handle millions of samples).
+# The same profiles as dsp-kitchen and lucem (one compiler cache serves them all)
+[profile.validate]
+inherits = "release"
+opt-level = 1
+codegen-units = 256
+incremental = true
+debug-assertions = true
+overflow-checks = true
+debug = "line-tables-only"
+
+[profile.validate.package."*"]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
+
 [profile.dev]
+debug = "line-tables-only"
 opt-level = 1
 
 [profile.dev.package."*"]
 opt-level = 3
+
+# wgpu's internal checks off in debug builds (see dsp-kitchen's Cargo.toml for why)
+[profile.dev.package.wgpu-core]
+debug-assertions = false
+
+[profile.dev.package.wgpu-types]
+debug-assertions = false
