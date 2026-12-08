@@ -237,9 +237,9 @@ mod tests {
     fn test_short_path() {
         let home = Path::new("/home/me");
         assert_eq!(short_path(Path::new("/home/me/data/x"), Some(home), 40), "~/data/x");
-        let s = short_path(Path::new("/home/me/dev/rustProjects/neuro-kitchen/data/raw/15-25-33_meps"), Some(home), 30);
+        let s = short_path(Path::new("/home/me/dev/rustProjects/neuro-kitchen/data/raw/myomatrix"), Some(home), 30);
         assert_eq!(s.chars().count(), 30);
-        assert!(s.starts_with("~/dev") && s.ends_with("15-25-33_meps") && s.contains('…'), "{s}");
+        assert!(s.starts_with("~/dev") && s.ends_with("myomatrix") && s.contains('…'), "{s}");
     }
 
     #[test]
