@@ -1,0 +1,10 @@
+# Committed: the commands every contributor uses (the same in every neuro-kitchen repository).
+# This repository has no xtask and no [build] table: the aliases pass the shared profile, so
+# every run has one fingerprint and kache reuses its artifacts:
+#   cargo vb                      build the workspace
+#   cargo vt                      test it; narrow by test name: cargo vt -- reader::
+#   cargo vc                      clippy
+[alias]
+vb = "build --profile validate"
+vt = "test --profile validate"
+vc = "clippy --profile validate"
